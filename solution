@@ -1,0 +1,81 @@
+package main
+
+import "fmt"
+
+func main() {
+	var q1, q2, q3, q4, q5 string
+	count := 0
+	for {
+		var name string
+		fmt.Scan(&name)
+		if name == "" {
+			continue
+		}
+		if name == "очередь" {
+			printPlace(1, q1)
+			printPlace(2, q2)
+			printPlace(3, q3)
+			printPlace(4, q4)
+			printPlace(5, q5)
+			continue
+		}
+		if name == "количество" {
+			fmt.Println("Осталось свободных мест:", 5-count)
+			fmt.Println("Всего человек в очереди:", count)
+			continue
+		}
+		if name == "конец" {
+			printPlace(1, q1)
+			printPlace(2, q2)
+			printPlace(3, q3)
+			printPlace(4, q4)
+			printPlace(5, q5)
+			break
+		}
+		var place int
+		fmt.Scan(&place)
+
+		if place < 1 || place > 5 {
+			fmt.Printf("Запись на место номер %d невозможна: некорректный ввод\n", place)
+			continue
+		}
+
+		if count == 5 {
+			fmt.Printf("Запись на место номер %d невозможна: очередь переполнена\n", place)
+			continue
+		}
+
+		if (place == 1 && q1 != "") || (place == 2 && q2 != "") ||
+			(place == 3 && q3 != "") || (place == 4 && q4 != "") ||
+			(place == 5 && q5 != "") {
+			fmt.Printf("Запись на место номер %d невозможна: место уже занято\n", place)
+			continue
+		}
+
+		if place == 1 {
+			q1 = name
+		}
+		if place == 2 {
+			q2 = name
+		}
+		if place == 3 {
+			q3 = name
+		}
+		if place == 4 {
+			q4 = name
+		}
+		if place == 5 {
+			q5 = name
+		}
+
+		count++
+	}
+}
+
+func printPlace(num int, name string) {
+	if name == "" {
+		fmt.Printf("%d. -\n", num)
+	} else {
+		fmt.Printf("%d. %s\n", num, name)
+	}
+}
